@@ -61,8 +61,8 @@ struct AboutAppView: View {
         }
     }
     var appInfo: some View {
-        VStack(alignment: .leading) {
-            Text("about this app:")
+        VStack(alignment: .leading, spacing: 25) {
+            Text("About this app:")
                 .font(.subheadline)
             Text("""
                  WuFlow started as a habit tracker and evolved into a broader exploration of personal behavior.
@@ -81,7 +81,7 @@ struct AboutAppView: View {
             buttons
         }
         .padding()
-        .background(.regularMaterial.opacity(0.5))
+        .background(.regularMaterial.opacity(0.8))
         .clipShape(RoundedRectangle(cornerRadius: 40))
     }
     var buttons: some View {

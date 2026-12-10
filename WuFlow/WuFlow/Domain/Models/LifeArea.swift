@@ -40,7 +40,7 @@ extension LifeArea {
         case .work: return "briefcase.fill"
         case .social: return "person.2.fill"
         case .leisure: return "leaf.fill"
-        case .undefined: return "question"
+        case .undefined: return "questionmark.circle.dashed"
         }
     }
     var color: Color {

@@ -101,16 +101,17 @@ struct InsightsView: View {
     @State private var selectedRange: InsightsHistoryRange = .last7Days
     
     var body: some View {
-        VStack(spacing: 20) {
-            header
-            timePicker
-            summaryPills
-            Text("Still on development . . .")
-                .foregroundStyle(AppColors.vermilion)
-                .font(.title3.bold())
-            Spacer()
+        ScrollView {
+             VStack(spacing: 20) {
+                header
+                timePicker
+                summaryPills
+                Text("Still on development . . .")
+                    .foregroundStyle(AppColors.vermilion)
+                    .font(.title3.bold())
+            }
+             .padding()
         }
-        .padding()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(AppColors.surface)
     }

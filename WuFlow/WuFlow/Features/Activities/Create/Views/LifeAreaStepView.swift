@@ -13,16 +13,12 @@ struct LifeAreaStepView: View {
     private let columns = Array(repeating: GridItem(.flexible(), spacing: 16), count: 2)
     
     var body: some View {
-        VStack(spacing: 30) {
-            
+        VStack(spacing: 10) {
             Text("Where does this belong?")
                 .font(.title2)
                 .multilineTextAlignment(.center)
-            
             Text("Choose the area of your life this supports")
                 .font(.caption)
-                .foregroundColor(.secondary)
-            
             LazyVGrid(columns: columns, spacing: 16) {
                 ForEach(LifeArea.allCases, id: \.self) { area in
                     LifeAreaCard(area: area, isSelected: draft.lifeArea == area) {
@@ -47,15 +43,15 @@ struct LifeAreaCard: View {
         VStack(spacing: 12) {
             
             Image(systemName: area.iconName)
-                .font(.system(size: 30))
+                .font(.system(size: 27))
                 .foregroundColor(area.color)
                 .symbolEffect(.bounce, value: animate)
             
             Text(area.title)
                 .font(.headline)
         }
-        .frame(maxWidth: .infinity, minHeight: 100)
-        .padding()
+        .frame(maxWidth: .infinity, minHeight: 80)
+        .padding(15)
         .background(
             RoundedRectangle(cornerRadius: 20)
                 .fill(.ultraThinMaterial)
