@@ -50,7 +50,7 @@ final class Router: ObservableObject {
     func navigate(to route: SettingsRoute) {
         selectedTab = .settings
         switch route {
-            case .notifications:
+        case .notifications:
             settingsPath.append(route)
         case .account:
             settingsPath.append(route)
@@ -59,6 +59,8 @@ final class Router: ObservableObject {
         case .healtKitSettings:
             settingsPath.append(route)
         case .locations:
+            settingsPath.append(route)
+        case .appLock:
             settingsPath.append(route)
         case .about:
             settingsPath.append(route)

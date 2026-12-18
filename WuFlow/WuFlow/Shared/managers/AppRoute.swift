@@ -26,5 +26,6 @@ enum SettingsRoute: Hashable {
     case appearance
     case locations
     case healtKitSettings
+    case appLock
     case about
 }
