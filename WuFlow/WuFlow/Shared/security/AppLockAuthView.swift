@@ -100,6 +100,7 @@ struct AppLockAuthView: View {
                 Text("Authentication wasn't successful. Try again.")
                     .font(.caption)
                     .foregroundStyle(.red)
+                    .fontWeight(.semibold)
             }
         }
         .padding()
