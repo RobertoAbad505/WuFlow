@@ -80,4 +80,9 @@ final class AppLockService: ObservableObject {
         }
     }
     
+    func lock() {
+        guard isEnabled else { return }
+        isLocked = true
+    }
+    
 }

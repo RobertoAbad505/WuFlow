@@ -34,19 +34,27 @@ struct WuFlowApp: App {
         
         WindowGroup {
             ZStack {
-                // Main application stays loaded underneath
-                RootTabView()
-
+                
                 if showSplash {
                     SplashView()
                         .transition(.opacity)
-                        .zIndex(1)
+                        .zIndex(2)
+                } else if appLockService.isEnabled && appLockService.isLocked {
+                    //App Lock view
+                    AppLockAuthView()
+                } else {
+                    // Main application
+                    RootTabView()
                 }
             }
             .ignoresSafeArea()
             .animation(
-                .easeInOut(duration: 1),
+                .easeInOut(duration: 0.5),
                 value: showSplash
+            )
+            .animation(
+                .easeInOut(duration: 0.3),
+                value: appLockService.isLocked
             )
             .task {
                 try? await Task.sleep(for: .seconds(1))
@@ -64,12 +72,18 @@ struct WuFlowApp: App {
         }
         .modelContainer(container.persistence.container)
         .onChange(of: scenePhase) { _, phase in
-            guard phase == .active else {
-                return
+            
+            switch phase {
+            case .background:
+                appLockService.lock()
+            case .active:
+                container.healthKitSyncService.sync()
+                restoreState()
+            case .inactive:
+                break
+            @unknown default:
+                break
             }
-
-            container.healthKitSyncService.sync()
-            restoreState()
         }
     }
     
