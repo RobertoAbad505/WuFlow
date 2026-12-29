@@ -25,11 +25,11 @@ struct RootTabView: View {
                 }
                 .tag(AppTab.activityList)
             
-            InsightsView()
-                .tabItem {
-                    Label("Insights", systemImage: "chart.bar.fill")
-                }
-                .tag(AppTab.insights)
+            InsightsNavigationView()
+            .tabItem {
+                Label("Insights", systemImage: "chart.bar.fill")
+            }
+            .tag(AppTab.insights)
             
             SettingsNavigationView()
                 .tabItem {
