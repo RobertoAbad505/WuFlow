@@ -21,6 +21,7 @@ struct AddObservationView: View {
     @State private var isAnIncident: Bool = false
     @State private var selectedImage: UIImage?
     @State private var imageSource: ImageSource = .defaultImage
+    @State private var date: Date = Date.now
     
     @State private var imagePath: String?
     
@@ -299,6 +300,13 @@ struct AddObservationView: View {
                 }
             }
             .buttonStyle(.plain)
+            if isAnIncident {
+                withAnimation {
+                    DatePicker(selection: $date, displayedComponents: [.date, .hourAndMinute], label: {
+                        Label("Date", systemImage: "clock")
+                    })
+                }
+            }
         }
     }
     var reviewSection: some View {
@@ -349,7 +357,7 @@ struct AddObservationView: View {
     
     func save() {
         let newObservation = ObservationRecord(
-            date: .now,
+            date: date,
             note: note,
             emotion: emotion,
             imagePath: self.imagePath,
